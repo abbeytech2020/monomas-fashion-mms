@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="MONOMAS FASHION MMS — premium fashion for women, men and children. Wear confidence. Own your style.">
+  <title>MONOMAS FASHION MMS | Wear Confidence</title>
+  <style>
+    :root{--black:#080808;--panel:#11110f;--gold:#d6a83e;--gold2:#f8df8b;--cream:#f5f0e5;--muted:#b9b3a6;--line:rgba(226,185,83,.24)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--cream);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1180px,92%);margin:auto}
+    .topline{height:3px;background:linear-gradient(90deg,#7d5410,var(--gold2),#a66b13,var(--gold2))}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,8,8,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-family:Georgia,serif;letter-spacing:.13em;font-weight:bold}
+    .brand img{width:48px;height:48px;object-fit:cover;border-radius:50%;border:1px solid var(--gold)}
+    .brand span{font-size:16px}.brand small{display:block;font:10px Arial;letter-spacing:.36em;color:var(--gold);margin-top:4px}
+    nav{display:flex;gap:30px;color:#e7dfcf;font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+    nav a:hover{color:var(--gold2)}.nav-right{display:flex;align-items:center;gap:12px}
+    .cart{border:1px solid var(--gold);background:transparent;color:var(--gold2);padding:10px 15px;letter-spacing:.08em;font-size:11px}
+    .menu{display:none;background:none;color:var(--gold);border:0;font-size:25px}
+    .hero{position:relative;overflow:hidden;min-height:630px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 72% 48%,rgba(177,123,28,.18),transparent 35%),linear-gradient(110deg,#080808 40%,#17120a)}
+    .hero:after{content:"";position:absolute;right:-120px;top:-190px;width:700px;height:700px;border:1px solid rgba(225,183,76,.17);border-radius:50%;box-shadow:0 0 0 24px rgba(225,183,76,.025),0 0 0 60px rgba(225,183,76,.02)}
+    .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:72px 0}
+    .eyebrow{color:var(--gold2);font-size:11px;letter-spacing:.38em;text-transform:uppercase}
+    h1{font:clamp(48px,7vw,88px)/.98 Georgia,serif;font-weight:normal;letter-spacing:-.04em;margin:22px 0}
+    h1 em{font-weight:normal;color:var(--gold2)}.hero p{max-width:470px;color:#c8c0b1;line-height:1.8;font-size:15px}
+    .actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 24px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--gold);transition:.2s}
+    .btn.primary{background:linear-gradient(120deg,#9d681a,#f4d77d,#b77c20);color:#090909;font-weight:bold}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+    .hero-logo{width:min(100%,440px);justify-self:center;border-radius:50%;border:1px solid rgba(230,190,91,.55);box-shadow:0 20px 90px #000;display:block}
+    .trust{border-bottom:1px solid var(--line);background:#0d0d0b}.trust-row{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0;text-align:center;gap:12px}
+    .trust strong{display:block;color:var(--gold2);font:19px Georgia,serif;margin-bottom:5px}.trust span{font-size:10px;color:#bdb5a5;letter-spacing:.2em;text-transform:uppercase}
+    section{padding:88px 0}.section-head{text-align:center;margin:0 auto 42px;max-width:650px}.section-head .eyebrow{font-size:10px}
+    h2{font:clamp(34px,4vw,52px) Georgia,serif;font-weight:normal;margin:13px 0}.section-head p{color:var(--muted);line-height:1.7;font-size:14px}
+    .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .category{min-height:240px;position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,#211a0e,#0d0d0d);display:flex;align-items:end;padding:25px}
+    .category:before{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(231,190,92,.25);border-radius:50%;right:-50px;top:-55px}
+    .category:nth-child(2){background:linear-gradient(145deg,#191919,#090909)}.category:nth-child(3){background:linear-gradient(145deg,#241d10,#0d0d0d)}
+    .category div{position:relative}.category small{color:var(--gold2);letter-spacing:.25em;font-size:10px}.category h3{font:32px Georgia,serif;margin:8px 0}.category a{font-size:10px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:5px}
+    #shop{background:#0d0d0c;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .filters{display:flex;justify-content:center;gap:9px;margin:-12px 0 32px;flex-wrap:wrap}.filter{padding:10px 18px;border:1px solid #48402d;background:transparent;color:#d8d0c0;font-size:10px;letter-spacing:.13em;text-transform:uppercase}.filter.active,.filter:hover{background:var(--gold);color:#090909;border-color:var(--gold)}
+    .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:850px;margin:auto}
+    .product{background:#151512;border:1px solid var(--line);overflow:hidden}.product-image{height:360px;background:#eee;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .product-image img{width:100%;height:100%;object-fit:contain;transition:transform .45s}.product:hover .product-image img{transform:scale(1.04)}
+    .product-info{padding:22px}.product-kicker{font-size:9px;color:var(--gold2);letter-spacing:.2em;text-transform:uppercase}.product h3{font:23px Georgia,serif;font-weight:normal;margin:9px 0}.product p{font-size:12px;color:#b9b2a5;line-height:1.6;min-height:38px}
+    .product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}.price{color:var(--gold2);font:18px Georgia,serif}.add{background:transparent;border:1px solid var(--gold);color:var(--gold2);padding:11px 13px;font-size:9px;letter-spacing:.13em;text-transform:uppercase}.add:hover{background:var(--gold);color:#080808}
+    .story{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:center}.story-mark{border:1px solid var(--gold);padding:12px;max-width:360px;justify-self:center}.story-mark img{width:100%;display:block}.story-copy h2{margin-top:15px}.story-copy p{color:#c2b9a8;line-height:1.9;font-size:14px}.signature{font:italic 19px Georgia,serif;color:var(--gold2);margin-top:24px}
+    .cta{padding:65px 0;background:linear-gradient(100deg,#211707,#0d0d0b 65%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}.cta h2{margin-top:0}.cta p{color:var(--muted);font-size:13px;margin-bottom:28px}
+    footer{padding:42px 0 25px;background:#050505}.footer-top{display:flex;justify-content:space-between;gap:30px;align-items:center;padding-bottom:28px;border-bottom:1px solid #292316}.footer-brand{font:25px Georgia,serif;letter-spacing:.12em}.footer-brand span{color:var(--gold2)}.footer-top p{color:#aaa18f;font-size:12px;line-height:1.7}.footer-bottom{display:flex;justify-content:space-between;gap:20px;color:#777064;font-size:10px;padding-top:20px;letter-spacing:.08em}
+    .cart-panel{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:30;display:none;justify-content:flex-end}.cart-panel.open{display:flex}.cart-box{width:min(420px,100%);height:100%;background:#11110f;border-left:1px solid var(--gold);padding:25px;overflow:auto}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.cart-head h3{font:25px Georgia,serif}.close{background:none;border:0;color:var(--gold);font-size:25px}.cart-items{padding:16px 0}.cart-item{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid #2d281e;font-size:13px}.cart-item button{background:none;border:0;color:#d4a94d}.cart-total{display:flex;justify-content:space-between;padding:20px 0;color:var(--gold2)}.cart-note{font-size:11px;color:#aaa18f;line-height:1.6}.empty{color:#a9a08e;font-size:13px;padding:25px 0}
+    @media(max-width:760px){.nav{height:68px}.brand img{width:40px;height:40px}.brand span{font-size:13px}nav{display:none;position:absolute;top:68px;left:0;right:0;background:#090909;padding:22px;flex-direction:column;gap:20px;border-bottom:1px solid var(--line)}nav.show{display:flex}.menu{display:block}.hero{min-height:0}.hero-inner{grid-template-columns:1fr;text-align:center;padding:60px 0 48px;gap:38px}.hero p{margin:auto}.actions{justify-content:center}.hero-logo{width:min(74vw,320px)}.trust-row{padding:18px 0}.trust strong{font-size:16px}.trust span{font-size:8px}.categories{grid-template-columns:1fr}.category{min-height:180px}.products{grid-template-columns:1fr;max-width:440px}.product-image{height:330px}section{padding:65px 0}.story{grid-template-columns:1fr;gap:35px}.story-mark{max-width:250px}.story-copy{text-align:center}.footer-top,.footer-bottom{flex-direction:column;text-align:center}.cart{padding:9px 11px}}
+  </style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home"><img src="assets/monomas-logo.jpg" alt="MONOMAS FASHION logo"><span>MONOMAS<small>FASHION · MMS</small></span></a>
+    <nav id="nav"><a href="#home">Home</a><a href="#collections">Collections</a><a href="#shop">Shop</a><a href="#payment">Payment</a><a href="#story">Our Story</a><a href="#contact">Contact</a></nav>
+    <div class="nav-right"><button class="cart" id="openCart">BAG (<span id="cartCount">0</span>)</button><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">The MONOMAS signature</div>
+        <h1>Wear <em>Confidence.</em><br>Own Your Style.</h1>
+        <p>Discover fashion made to express who you are. From standout statement pieces to everyday essentials, MONOMAS FASHION brings confident style to women, men and children.</p>
+        <div class="actions"><a class="btn primary" href="#shop">Explore the collection</a><a class="btn" href="#collections">Discover MMS</a></div>
+      </div>
+      <img class="hero-logo" src="assets/monomas-logo.jpg" alt="MONOMAS FASHION MMS gold crown logo">
+    </div>
+  </section>
+
+  <div class="trust"><div class="wrap trust-row">
+    <div><strong>Women · Men · Children</strong><span>Style for everyone</span></div>
+    <div><strong>Gold-standard identity</strong><span>Distinctive fashion</span></div>
+    <div><strong>Confidence in every look</strong><span>Wear your individuality</span></div>
+  </div></div>
+
+  <section id="collections">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Find your expression</div><h2>Shop by Collection</h2><p>One fashion destination. Three ways to express your style.</p></div>
+      <div class="categories">
+        <article class="category"><div><small>01 / COLLECTION</small><h3>Women</h3><a href="#shop" onclick="setFilter('women')">Explore women →</a></div></article>
+        <article class="category"><div><small>02 / COLLECTION</small><h3>Men</h3><a href="#shop" onclick="setFilter('men')">Explore men →</a></div></article>
+        <article class="category"><div><small>03 / COLLECTION</small><h3>Children</h3><a href="#shop" onclick="setFilter('children')">Explore children →</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Selected pieces</div><h2>The Featured Edit</h2><p>Explore the first featured designs from MONOMAS FASHION MMS.</p></div>
+      <div class="filters">
+        <button class="filter active" data-filter="all">All pieces</button>
+        <button class="filter" data-filter="women">Women</button>
+        <button class="filter" data-filter="men">Men</button>
+        <button class="filter" data-filter="children">Children</button>
+      </div>
+      <div class="products" id="products">
+        <article class="product" data-category="women">
+          <div class="product-image"><img src="assets/queen-energy-white.jpg" alt="White Queen Energy Crown graphic T-shirt"></div>
+          <div class="product-info"><div class="product-kicker">Statement graphic · Women</div><h3>Queen Energy Crown T-Shirt</h3><p>A crown-inspired graphic tee designed to bring confident energy to your everyday look.</p><div class="product-bottom"><span class="price">Price on request</span><button class="add" data-name="Queen Energy Crown T-Shirt">Add to bag +</button></div></div>
+        </article>
+        <article class="product" data-category="women">
+          <div class="product-image"><img src="assets/queen-energy-black.jpg" alt="Black Queen Energy Boss Lady graphic T-shirt"></div>
+          <div class="product-info"><div class="product-kicker">Statement graphic · Women</div><h3>Queen Energy Boss Lady Tee</h3><p>Black and gold attitude. A bold statement piece for the woman who owns her style.</p><div class="product-bottom"><span class="price">Price on request</span><button class="add" data-name="Queen Energy Boss Lady Tee">Add to bag +</button></div></div>
+        </article>
+      </div>
+      <p style="text-align:center;color:#817969;font-size:11px;margin-top:28px">More styles and product options can be added as your catalogue grows.</p>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="wrap story">
+      <div class="story-mark"><img src="assets/monomas-logo.jpg" alt="MONOMAS FASHION brand emblem"></div>
+      <div class="story-copy"><div class="eyebrow">The meaning behind the look</div><h2>Style is your signature.</h2><p>MONOMAS FASHION MMS is built around a simple belief: what you wear should make you feel confident. Our crown-inspired identity represents self-belief, individuality and the freedom to own your personal style.</p><p>From women’s fashion to men’s and children’s wear, we are creating a place for expressive looks and memorable everyday pieces.</p><div class="signature">Wear Confidence, Own Your Style.</div></div>
+    </div>
+  </section>
+
+
+  <section id="payment" style="background:#0d0d0c;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Secure your order</div><h2>Bank Transfer Details</h2><p>Choose your items, then transfer the order total to the OPay account below. Send your payment confirmation to us on WhatsApp so we can verify it manually.</p></div>
+      <div style="max-width:620px;margin:auto;border:1px solid var(--gold);background:#151512;padding:28px">
+        <div class="eyebrow">Payment destination · Nigeria</div>
+        <h3 style="font:27px Georgia,serif;margin:12px 0;color:var(--gold2)">OPay</h3>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)"><span style="color:#b9b2a5">Account name</span><strong>OSENI NOFISAT OYINDAMOLA</strong></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)"><span style="color:#b9b2a5">Account number</span><strong>9079739182</strong></div>
+        <p style="color:#b9b2a5;font-size:12px;line-height:1.7;margin:18px 0">Please confirm the account name and number in your banking app before sending money. Orders are confirmed only after the payment is checked manually. Prices are displayed in USD; confirm the applicable transfer amount and exchange rate with the store before payment.</p>
+        <a class="btn primary" style="width:100%" href="https://wa.me/201102470377?text=Hello%20MONOMAS%20FASHION%20MMS%2C%20I%20have%20made%20a%20bank%20transfer.%20Please%20help%20me%20confirm%20my%20order.">Send payment confirmation on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact"><div class="wrap"><div class="eyebrow">Your style starts here</div><h2>Make every look count.</h2><p>Interested in a featured design or want to ask about availability?</p><div class="actions" style="justify-content:center"><a class="btn primary" href="https://wa.me/201102470377?text=Hello%20MONOMAS%20FASHION%20MMS%2C%20I%20would%20like%20to%20make%20an%20enquiry.">Order on WhatsApp</a><a class="btn" href="mailto:monomasfashion@gmail.com?subject=MONOMAS%20FASHION%20Enquiry">Email us</a></div><p style="font-size:10px;margin-top:16px">Contact MONOMAS FASHION MMS by email or WhatsApp for product enquiries and orders.</p></div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="footer-top"><div><div class="footer-brand">MONOMAS <span>FASHION</span></div><p>Wear Confidence, Own Your Style.<br>Women · Men · Children</p></div><p>Premium style. Confident identity.<br><a href="https://wa.me/201102470377" style="color:var(--gold2)">WhatsApp: +20 11 02470377</a><br><a href="mailto:monomasfashion@gmail.com" style="color:var(--gold2)">monomasfashion@gmail.com</a><br><a href="#home" style="color:var(--gold2)">Back to top ↑</a></p></div>
+  <div class="footer-bottom"><span>© <span id="year"></span> MONOMAS FASHION MMS. All rights reserved.</span><span>Designed with a signature black & gold aesthetic.</span></div>
+</div></footer>
+
+<div class="cart-panel" id="cartPanel" aria-hidden="true"><div class="cart-box">
+  <div class="cart-head"><h3>Your Shopping Bag</h3><button class="close" id="closeCart" aria-label="Close bag">×</button></div>
+  <div class="cart-items" id="cartItems"><div class="empty">Your bag is currently empty.</div></div>
+  <div class="cart-total"><span>Items</span><strong id="cartTotal">0</strong></div>
+  <p class="cart-note">Prices and checkout are not connected yet. Add your business WhatsApp/payment details and product prices to enable customer ordering.</p>
+</div></div>
+
+<script>
+  const cart = [];
+  const panel = document.getElementById('cartPanel');
+  const count = document.getElementById('cartCount');
+  const items = document.getElementById('cartItems');
+  function renderCart(){
+    count.textContent = cart.length;
+    if(!cart.length){items.innerHTML='<div class="empty">Your bag is currently empty.</div>';return;}
+    items.innerHTML = cart.map((name,i)=>`<div class="cart-item"><span>${name}</span><button onclick="removeItem(${i})">Remove</button></div>`).join('');
+  }
+  function removeItem(i){cart.splice(i,1);renderCart()}
+  document.querySelectorAll('.add').forEach(btn=>btn.addEventListener('click',()=>{cart.push(btn.dataset.name);renderCart();panel.classList.add('open')}));
+  document.getElementById('openCart').addEventListener('click',()=>panel.classList.add('open'));
+  document.getElementById('closeCart').addEventListener('click',()=>panel.classList.remove('open'));
+  panel.addEventListener('click',e=>{if(e.target===panel)panel.classList.remove('open')});
+  document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('show'));
+  document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('show')));
+  function setFilter(value){document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===value));document.querySelectorAll('.product').forEach(p=>p.style.display=value==='all'||p.dataset.category===value?'':'none')}
+  document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
