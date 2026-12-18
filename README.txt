@@ -1,21 +1,20 @@
-MONOMAS FASHION MMS — Website package
+MONOMAS FASHION MMS
+===================
+Storefront: index.html
+Admin dashboard: admin.html
 
-CONTACT
-WhatsApp: +20 11 02470377
-Email: monomasfashion@gmail.com
+Supabase is configured in supabase-config.js with the Project URL and browser-safe Publishable key.
+Never put a Supabase secret/service_role key in browser files.
 
-OPAY BANK-TRANSFER DETAILS (provided by the business owner)
-Account name: OSENI NOFISAT OYINDAMOLA
-Account number: 9079739182
-Payment instructions: Customers should confirm the account details in their banking app and send payment confirmation by WhatsApp. The store must manually verify transfers before confirming orders.
+Admin setup:
+1. In Supabase Authentication > Users, create the admin user.
+2. Ensure that user's UUID is registered in public.admins.
+3. Confirm the product-images Storage bucket exists and is public for image viewing.
+4. Upload this entire folder to the existing Netlify site.
 
-CATALOGUE
-Queen Energy White Tee — $45
-Queen Energy Black Tee — $45
-Sizes planned: S, M, L, XL, XXL
+The admin dashboard supports sign-in, product photo upload, add/edit/hide/delete.
+The storefront loads active products from public.products.
+The bag currently hands off an item list to WhatsApp; this is not a complete online checkout.
+OPay transfers are manually verified by the store. No automatic payment gateway is connected.
 
-PUBLISHING
-Upload index.html and the entire assets folder to your static web host.
-
-IMPORTANT LIMITATIONS
-This is a static storefront. It displays bank-transfer instructions and opens WhatsApp for payment confirmation, but it does not verify bank transfers, receive uploaded receipts, store customer orders, or provide an admin dashboard. Those require a secure backend or commerce platform. Do not treat a customer screenshot as proof of cleared funds; verify the transaction in the OPay app.
+For browser operation, internet access and Supabase RLS policies are required.

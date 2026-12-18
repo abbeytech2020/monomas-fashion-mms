@@ -51,7 +51,7 @@
     .cart-panel{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:30;display:none;justify-content:flex-end}.cart-panel.open{display:flex}.cart-box{width:min(420px,100%);height:100%;background:#11110f;border-left:1px solid var(--gold);padding:25px;overflow:auto}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.cart-head h3{font:25px Georgia,serif}.close{background:none;border:0;color:var(--gold);font-size:25px}.cart-items{padding:16px 0}.cart-item{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid #2d281e;font-size:13px}.cart-item button{background:none;border:0;color:#d4a94d}.cart-total{display:flex;justify-content:space-between;padding:20px 0;color:var(--gold2)}.cart-note{font-size:11px;color:#aaa18f;line-height:1.6}.empty{color:#a9a08e;font-size:13px;padding:25px 0}
     @media(max-width:760px){.nav{height:68px}.brand img{width:40px;height:40px}.brand span{font-size:13px}nav{display:none;position:absolute;top:68px;left:0;right:0;background:#090909;padding:22px;flex-direction:column;gap:20px;border-bottom:1px solid var(--line)}nav.show{display:flex}.menu{display:block}.hero{min-height:0}.hero-inner{grid-template-columns:1fr;text-align:center;padding:60px 0 48px;gap:38px}.hero p{margin:auto}.actions{justify-content:center}.hero-logo{width:min(74vw,320px)}.trust-row{padding:18px 0}.trust strong{font-size:16px}.trust span{font-size:8px}.categories{grid-template-columns:1fr}.category{min-height:180px}.products{grid-template-columns:1fr;max-width:440px}.product-image{height:330px}section{padding:65px 0}.story{grid-template-columns:1fr;gap:35px}.story-mark{max-width:250px}.story-copy{text-align:center}.footer-top,.footer-bottom{flex-direction:column;text-align:center}.cart{padding:9px 11px}}
   </style>
-</head>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n  <script src="supabase-config.js"></script>\n</head>
 <body>
 <div class="topline"></div>
 <header>
@@ -141,7 +141,7 @@
 </main>
 
 <footer><div class="wrap">
-  <div class="footer-top"><div><div class="footer-brand">MONOMAS <span>FASHION</span></div><p>Wear Confidence, Own Your Style.<br>Women · Men · Children</p></div><p>Premium style. Confident identity.<br><a href="https://wa.me/201102470377" style="color:var(--gold2)">WhatsApp: +20 11 02470377</a><br><a href="mailto:monomasfashion@gmail.com" style="color:var(--gold2)">monomasfashion@gmail.com</a><br><a href="#home" style="color:var(--gold2)">Back to top ↑</a></p></div>
+  <div class="footer-top"><div><div class="footer-brand">MONOMAS <span>FASHION</span></div><p>Wear Confidence, Own Your Style.<br>Women · Men · Children</p></div><p>Premium style. Confident identity.<br><a href="https://wa.me/201102470377" style="color:var(--gold2)">WhatsApp: +20 11 02470377</a><br><a href="mailto:monomasfashion@gmail.com" style="color:var(--gold2)">monomasfashion@gmail.com</a><br><a href="admin.html" style="color:var(--gold2)">Admin login</a><br><a href="#home" style="color:var(--gold2)">Back to top ↑</a></p></div>
   <div class="footer-bottom"><span>© <span id="year"></span> MONOMAS FASHION MMS. All rights reserved.</span><span>Designed with a signature black & gold aesthetic.</span></div>
 </div></footer>
 
@@ -149,7 +149,8 @@
   <div class="cart-head"><h3>Your Shopping Bag</h3><button class="close" id="closeCart" aria-label="Close bag">×</button></div>
   <div class="cart-items" id="cartItems"><div class="empty">Your bag is currently empty.</div></div>
   <div class="cart-total"><span>Items</span><strong id="cartTotal">0</strong></div>
-  <p class="cart-note">Prices and checkout are not connected yet. Add your business WhatsApp/payment details and product prices to enable customer ordering.</p>
+  <p class="cart-note">Your bag is a shopping list. To confirm availability, sizes and the final total, contact MONOMAS FASHION MMS on WhatsApp.</p>
+  <a class="btn primary" style="width:100%" id="whatsappOrder" target="_blank" rel="noopener">Continue order on WhatsApp</a>
 </div></div>
 
 <script>
@@ -171,6 +172,47 @@
   document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('show')));
   function setFilter(value){document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===value));document.querySelectorAll('.product').forEach(p=>p.style.display=value==='all'||p.dataset.category===value?'':'none')}
   document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
+
+  // Load the live catalogue from Supabase. Existing sample cards remain as a fallback.
+  async function loadLiveProducts(){
+    if(!window.supabaseClient) return;
+    const {data,error}=await window.supabaseClient.from('products')
+      .select('id,name,description,price,category,sizes,image_url,stock,active')
+      .eq('active',true).order('created_at',{ascending:false});
+    if(error){console.error('Catalogue loading failed:',error.message);return;}
+    if(!data || data.length===0) return;
+    const grid=document.getElementById('products');
+    grid.innerHTML='';
+    data.forEach(p=>{
+      const card=document.createElement('article');
+      card.className='product'; card.dataset.category=(p.category||'').toLowerCase();
+      const image=document.createElement('div'); image.className='product-image';
+      const img=document.createElement('img'); img.src=p.image_url||'assets/monomas-logo.jpg'; img.alt=p.name; img.loading='lazy';
+      image.appendChild(img);
+      const info=document.createElement('div'); info.className='product-info';
+      const kicker=document.createElement('div'); kicker.className='product-kicker'; kicker.textContent=`${p.category||'Collection'} · MONOMAS`;
+      const title=document.createElement('h3'); title.textContent=p.name;
+      const desc=document.createElement('p'); desc.textContent=p.description||'A signature MONOMAS FASHION piece.';
+      const bottom=document.createElement('div'); bottom.className='product-bottom';
+      const price=document.createElement('span'); price.className='price'; price.textContent=(p.price!==null && p.price!==undefined)?`$${Number(p.price).toFixed(2)}`:'Price on request';
+      const add=document.createElement('button'); add.className='add'; add.textContent='Add to bag +';
+      add.addEventListener('click',()=>{cart.push(p.name);renderCart();panel.classList.add('open')});
+      bottom.append(price,add); info.append(kicker,title,desc);
+      if(p.sizes && p.sizes.length){const size=document.createElement('p');size.textContent='Sizes: '+p.sizes.join(', ');info.append(size);}
+      info.append(bottom);card.append(image,info);grid.appendChild(card);
+    });
+    setFilter('all');
+  }
+  loadLiveProducts();
+
+  // WhatsApp handoff for the current bag; payment is verified manually by the store.
+  document.getElementById('whatsappOrder').addEventListener('click',()=>{
+    const message=cart.length
+      ? 'Hello MONOMAS FASHION MMS. I would like to order:\\n'+cart.map((n,i)=>(i+1)+'. '+n).join('\\n')+'\\nPlease confirm availability, sizes and total price.'
+      : 'Hello MONOMAS FASHION MMS. I would like to make an order enquiry.';
+    document.getElementById('whatsappOrder').href='https://wa.me/201102470377?text='+encodeURIComponent(message);
+  });
+
   document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body>

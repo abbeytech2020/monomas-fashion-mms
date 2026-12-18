@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808"><title>MONOMAS MMS | Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<style>
+:root{--gold:#d6a83e;--cream:#f5f0e5;--muted:#b9b3a6;--line:rgba(226,185,83,.25)}
+*{box-sizing:border-box}body{margin:0;background:#080808;color:var(--cream);font:15px Arial,sans-serif}
+.wrap{width:min(900px,92%);margin:35px auto}.brand{color:#f8df8b;font:24px Georgia,serif;letter-spacing:.1em}
+.panel{background:#141411;border:1px solid var(--line);padding:24px;margin:22px 0}h1,h2{font-family:Georgia,serif;font-weight:normal}h1{font-size:36px}h2{font-size:25px;color:#f8df8b}
+input,textarea,select{width:100%;padding:13px;margin:7px 0 15px;background:#090909;border:1px solid #5a4926;color:#fff;border-radius:2px}
+label{font-size:12px;color:#d9c99f;letter-spacing:.08em;text-transform:uppercase}
+button,.link{padding:12px 18px;border:1px solid var(--gold);background:linear-gradient(120deg,#9d681a,#f4d77d);color:#080808;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:transparent;color:#f8df8b}.status{color:#f8df8b;line-height:1.6}.hidden{display:none!important}
+.product{display:flex;gap:15px;align-items:center;border-top:1px solid var(--line);padding:14px 0}.product img{width:75px;height:75px;object-fit:cover;background:#eee}.product div{flex:1}.product small{color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:550px){.product{align-items:flex-start}.product img{width:60px;height:60px}}
+</style></head><body><div class="wrap">
+<a class="brand" href="index.html">MONOMAS FASHION MMS</a><h1>Store administration</h1>
+<section id="login" class="panel"><h2>Admin login</h2><p class="status">Sign in with the administrator account created in Supabase Authentication.</p>
+<form id="loginForm"><label>Email</label><input id="email" type="email" autocomplete="username" required>
+<label>Password</label><input id="password" type="password" autocomplete="current-password" required>
+<button type="submit">Sign in</button></form><p id="loginMsg" class="status"></p></section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="actions" style="justify-content:space-between"><h2>Product catalogue</h2><button class="secondary" id="logout">Sign out</button></div>
+<p id="msg" class="status">You are signed in.</p>
+<form id="productForm"><input type="hidden" id="productId">
+<label>Product name</label><input id="name" required maxlength="120">
+<label>Description</label><textarea id="description" rows="3"></textarea>
+<label>Price (USD)</label><input id="price" type="number" min="0" step="0.01" placeholder="Leave blank for price on request">
+<label>Collection</label><select id="category"><option value="women">Women</option><option value="men">Men</option><option value="children">Children</option></select>
+<label>Sizes (comma-separated)</label><input id="sizes" placeholder="S, M, L, XL, XXL">
+<label>Stock quantity</label><input id="stock" type="number" min="0" step="1" value="0">
+<label>Product photo (JPG, PNG or WebP; max 5 MB)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+<div class="actions"><button type="submit" id="saveBtn">Save product</button><button type="button" class="secondary" id="resetBtn">Clear form</button></div>
+</form></div>
+<div class="panel"><h2>Products already listed</h2><div id="productList">Loading products…</div></div>
+</section>
+<p><a class="link" href="index.html">← View storefront</a></p>
+</div>
+<script>
+const client=window.supabaseClient;
+const $=id=>document.getElementById(id);
+function message(id,text){$(id).textContent=text}
+async function verifyAdmin(){
+ const {data:{user}}=await client.auth.getUser();
+ if(!user)return false;
+ const {data,error}=await client.from('admins').select('user_id').eq('user_id',user.id).maybeSingle();
+ return !!data && !error;
+}
+async function showDashboard(){
+ const ok=await verifyAdmin();
+ if(!ok){await client.auth.signOut();$('login').classList.remove('hidden');$('dashboard').classList.add('hidden');message('loginMsg','This account is not registered as a store administrator.');return;}
+ $('login').classList.add('hidden');$('dashboard').classList.remove('hidden');await loadProducts();
+}
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();message('loginMsg','Signing in…');
+ const {error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ if(error){message('loginMsg',error.message);return;}await showDashboard();
+});
+$('logout').addEventListener('click',async()=>{await client.auth.signOut();$('dashboard').classList.add('hidden');$('login').classList.remove('hidden');});
+function resetForm(){$('productForm').reset();$('productId').value='';$('stock').value=0;$('saveBtn').textContent='Save product';}
+$('resetBtn').addEventListener('click',resetForm);
+async function uploadPhoto(file){
+ if(!file)return null;
+ if(file.size>5*1024*1024)throw new Error('Photo is larger than 5 MB.');
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Use JPG, PNG or WebP images only.');
+ const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+ const path=crypto.randomUUID()+'.'+ext;
+ const {error}=await client.storage.from('product-images').upload(path,file,{upsert:false,contentType:file.type});
+ if(error)throw error;
+ return client.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+}
+$('productForm').addEventListener('submit',async e=>{
+ e.preventDefault();message('msg','Saving product…');$('saveBtn').disabled=true;
+ try{
+  const id=$('productId').value;const file=$('photo').files[0];
+  let imageUrl=null;if(file)imageUrl=await uploadPhoto(file);
+  const record={name:$('name').value.trim(),description:$('description').value.trim(),price:$('price').value===''?null:Number($('price').value),category:$('category').value,sizes:$('sizes').value.split(',').map(x=>x.trim()).filter(Boolean),stock:Number($('stock').value||0),active:true};
+  if(imageUrl)record.image_url=imageUrl;
+  let result=id?await client.from('products').update(record).eq('id',id):await client.from('products').insert(record);
+  if(result.error)throw result.error;
+  message('msg','Product saved successfully.');resetForm();await loadProducts();
+ }catch(err){message('msg','Could not save: '+err.message);}
+ finally{$('saveBtn').disabled=false;}
+});
+async function loadProducts(){
+ const {data,error}=await client.from('products').select('*').order('created_at',{ascending:false});
+ if(error){$('productList').textContent='Could not load products: '+error.message;return;}
+ const list=$('productList');list.innerHTML='';
+ if(!data.length){list.textContent='No products yet. Add your first product above.';return;}
+ data.forEach(p=>{
+  const row=document.createElement('div');row.className='product';
+  const img=document.createElement('img');img.src=p.image_url||'assets/monomas-logo.jpg';img.alt='';
+  const info=document.createElement('div');const title=document.createElement('strong');title.textContent=p.name;
+  const detail=document.createElement('small');detail.textContent=' · '+p.category+' · '+(p.price==null?'Price on request':'$'+Number(p.price).toFixed(2))+' · '+(p.active?'Active':'Hidden');
+  info.append(title,detail);
+  const actions=document.createElement('div');actions.className='actions';
+  const edit=document.createElement('button');edit.className='secondary';edit.textContent='Edit';edit.onclick=()=>{ $('productId').value=p.id;$('name').value=p.name;$('description').value=p.description||'';$('price').value=p.price??'';$('category').value=p.category||'women';$('sizes').value=(p.sizes||[]).join(', ');$('stock').value=p.stock||0;$('saveBtn').textContent='Update product';window.scrollTo({top:0,behavior:'smooth'});};
+  const toggle=document.createElement('button');toggle.className='secondary';toggle.textContent=p.active?'Hide':'Show';toggle.onclick=async()=>{const {error}=await client.from('products').update({active:!p.active}).eq('id',p.id);if(error)message('msg',error.message);else await loadProducts();};
+  const del=document.createElement('button');del.className='secondary';del.textContent='Delete';del.onclick=async()=>{if(!confirm('Delete '+p.name+'?'))return;const {error}=await client.from('products').delete().eq('id',p.id);if(error)message('msg',error.message);else{message('msg','Product deleted.');await loadProducts();}};
+  actions.append(edit,toggle,del);row.append(img,info,actions);list.append(row);
+ });
+}
+client.auth.onAuthStateChange((_event,session)=>{if(!session){$('dashboard').classList.add('hidden');$('login').classList.remove('hidden');}});
+showDashboard();
+</script></body></html>
